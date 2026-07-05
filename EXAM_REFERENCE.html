@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATLAB Code Reference</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    padding: 30px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 40px;
+  }
+  h1 {
+    font-size: 28px;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+    border-left: 5px solid #e67e22;
+    padding-left: 15px;
+  }
+  .subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    margin-left: 20px;
+    font-size: 14px;
+  }
+  h2 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin: 30px 0 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e8e8e8;
+  }
+  h3 {
+    font-size: 16px;
+    color: #34495e;
+    margin: 20px 0 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+  }
+  th {
+    background: #2c3e50;
+    color: white;
+    font-weight: 600;
+  }
+  tr:nth-child(even) { background: #f8f9fa; }
+  tr:hover { background: #eef2f7; }
+  .method-1 { border-left: 4px solid #3498db; }
+  .method-2 { border-left: 4px solid #e67e22; }
+  .method-3 { border-left: 4px solid #2ecc71; }
+  .method-4 { border-left: 4px solid #9b59b6; }
+  .method-5 { border-left: 4px solid #e74c3c; }
+
+  code {
+    background: #f1f1f1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    color: #c0392b;
+  }
+  pre {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 15px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+  .comment { color: #6c7086; }
+  .keyword { color: #cba6f7; }
+  .string { color: #a6e3a1; }
+  .func { color: #89b4fa; }
+
+  ul, ol { margin: 10px 0 10px 25px; }
+  li { margin: 5px 0; }
+
+  .tip-box {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-left: 5px solid #ffc107;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  .tip-box strong { color: #856404; }
+
+  .badge {
+    display: inline-block;
+    background: #e8e8e8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #555;
+    margin-left: 5px;
+  }
+  .badge-green { background: #d4edda; color: #155724; }
+  .badge-red { background: #f8d7da; color: #721c24; }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .grid-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    border: 1px solid #e8e8e8;
+  }
+  .grid-card h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #2c3e50;
+  }
+  @media (max-width: 768px) {
+    .section-grid { grid-template-columns: 1fr; }
+    body { padding: 15px; }
+    .container { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>MATLAB Code Reference</h1>
+<p class="subtitle">Numerical Methods Lab — Quick Revision Guide</p>
+
+<!-- ======================== -->
+<h2>1. All 13 Methods at a Glance</h2>
+
+<table>
+  <tr>
+    <th>#</th>
+    <th>Method</th>
+    <th>Solves</th>
+    <th>Key Formula</th>
+    <th>File</th>
+  </tr>
+  <tr class="method-1">
+    <td>1</td>
+    <td><strong>Error Analysis</strong></td>
+    <td>Error calculation</td>
+    <td><code>|true-approx| / |true| * 100</code></td>
+    <td><code>1_error.m</code></td>
+  </tr>
+  <tr class="method-2">
+    <td>2a</td>
+    <td><strong>Bisection</strong></td>
+    <td>Root of f(x) = 0</td>
+    <td><code>c = (a+b)/2</code></td>
+    <td><code>2a_bisection.m</code></td>
+  </tr>
+  <tr class="method-2">
+    <td>2b</td>
+    <td><strong>False Position</strong></td>
+    <td>Root of f(x) = 0</td>
+    <td><code>c = (a*fb - b*fa)/(fb - fa)</code></td>
+    <td><code>2b_false_position.m</code></td>
+  </tr>
+  <tr class="method-2">
+    <td>3</td>
+    <td><strong>Newton-Raphson</strong></td>
+    <td>Root of f(x) = 0</td>
+    <td><code>x_new = x_i - f/f'</code></td>
+    <td><code>3_newton_raphson.m</code></td>
+  </tr>
+  <tr class="method-2">
+    <td>4a</td>
+    <td><strong>Secant</strong></td>
+    <td>Root of f(x) = 0</td>
+    <td><code>x_r = (f_u*x_l - f_l*x_u)/(f_u - f_l)</code></td>
+    <td><code>4a_secant.m</code></td>
+  </tr>
+  <tr class="method-2">
+    <td>4b</td>
+    <td><strong>Modified Secant</strong></td>
+    <td>Root of f(x) = 0</td>
+    <td><code>x_new = x_i - (delta*x_i*f)/(f(x_i+delta*x_i)-f)</code></td>
+    <td><code>4b_modified_secant.m</code></td>
+  </tr>
+  <tr class="method-3">
+    <td>5</td>
+    <td><strong>Gauss Elimination</strong></td>
+    <td>3×3 linear system</td>
+    <td>Forward eliminate → back substitute</td>
+    <td><code>5_gauss_elimination.m</code></td>
+  </tr>
+  <tr class="method-3">
+    <td>6</td>
+    <td><strong>Gauss-Seidel</strong></td>
+    <td>3×3 linear system</td>
+    <td><code>x_i = (d_i - off-diagonals)/a_i</code></td>
+    <td><code>6_gauss_seidel.m</code></td>
+  </tr>
+  <tr class="method-4">
+    <td>7</td>
+    <td><strong>Lagrange Interpolation</strong></td>
+    <td>Interpolate at x_p</td>
+    <td>P(x) = &Sigma; y_i * &Pi; (x-x_j)/(x_i-x_j)</td>
+    <td><code>7_lagrange_interpolation.m</code></td>
+  </tr>
+  <tr class="method-5">
+    <td>8a</td>
+    <td><strong>Trapezoidal Rule</strong></td>
+    <td>&#8747; f(x) dx</td>
+    <td><code>I = (b-a)/2 * (f(a)+f(b))</code></td>
+    <td><code>8a_trapezoidal.m</code></td>
+  </tr>
+  <tr class="method-5">
+    <td>8b</td>
+    <td><strong>Simpson's 1/3</strong></td>
+    <td>&#8747; f(x) dx</td>
+    <td><code>I = (b-a)/6 * (f(a)+4f(c)+f(b))</code></td>
+    <td><code>8b_simpson_13.m</code></td>
+  </tr>
+  <tr class="method-5">
+    <td>9a</td>
+    <td><strong>Euler's Method</strong></td>
+    <td>dy/dx = f(x,y)</td>
+    <td><code>y_new = y + h*f(x)</code></td>
+    <td><code>9a_euler_method.m</code></td>
+  </tr>
+  <tr class="method-5">
+    <td>9b</td>
+    <td><strong>Runge-Kutta 4</strong></td>
+    <td>dy/dx = f(x,y)</td>
+    <td><code>y += (k1+2k2+2k3+k4)/6</code></td>
+    <td><code>9b_runge_kutta_4.m</code></td>
+  </tr>
+  <tr class="method-5">
+    <td>10</td>
+    <td><strong>Power Method</strong></td>
+    <td>Dominant eigenvalue</td>
+    <td><code>v_new = A*v, lambda = max(|v_new|)</code></td>
+    <td><code>10_power_method.m</code></td>
+  </tr>
+</table>
+
+<!-- ======================== -->
+<h2>2. How to Adapt for the Exam Question</h2>
+
+<div class="section-grid">
+  <div class="grid-card">
+    <h4>&#128200; Root Finding (2a–4b)</h4>
+    <p style="font-size:13px; margin-bottom:6px;">Change the function:</p>
+    <pre><span class="comment">% Edit this line:</span>
+<span class="func">f</span>(x) = x*x - 3;</pre>
+    <table style="font-size:12px; margin:0;">
+      <tr><th>Method</th><th>Initial guesses</th></tr>
+      <tr><td>Bisection</td><td><code>a</code> and <code>b</code> (f(a) and f(b) have opposite signs)</td></tr>
+      <tr><td>False Position</td><td><code>a</code> and <code>b</code> (need opposite signs)</td></tr>
+      <tr><td>Newton-Raphson</td><td>single <code>x_i</code></td></tr>
+      <tr><td>Secant</td><td><code>x_u</code> and <code>x_l</code></td></tr>
+      <tr><td>Modified Secant</td><td>single <code>x_i</code></td></tr>
+    </table>
+  </div>
+
+  <div class="grid-card">
+    <h4>&#8801; Linear Systems (5–6)</h4>
+    <p style="font-size:13px;">Enter 9 coefficients (a,b,c,d per row).<br>
+    <strong>Gauss-Seidel note:</strong> check that the diagonal value is the biggest in its row.</p>
+  </div>
+
+  <div class="grid-card">
+    <h4>&#8801; Interpolation (7)</h4>
+    <p style="font-size:13px;">Input: n data points (x_i, y_i) + query x_p<br>
+    Output: y_p at x_p</p>
+  </div>
+
+  <div class="grid-card">
+    <h4>&#8747; Integration (8a–8b)</h4>
+    <pre style="margin:0;"><span class="comment">% Edit the function:</span>
+<span class="func">f</span> = <span class="keyword">@</span>(x) x.^3 + 1;
+<span class="comment">% Input: lower a, upper b</span></pre>
+  </div>
+
+  <div class="grid-card">
+    <h4>&#9584; ODEs (9a–9b)</h4>
+    <pre style="margin:0;"><span class="comment">% Edit the derivative:</span>
+<span class="func">f</span>(x) = 3*x*x + 1;
+<span class="comment">% Input: step size h
+% Initial: x=1, y=2 — change these</span></pre>
+  </div>
+
+  <div class="grid-card">
+    <h4>&#955; Eigenvalue (10)</h4>
+    <p style="font-size:13px;">Enter 3&times;3 matrix A, tolerance, and max iterations.<br>
+    Initial vector = [1;1;1]. Change if needed.</p>
+  </div>
+
+  <div class="grid-card">
+    <p style="font-size:13px;">All iterative methods stop when:</p>
+    <pre style="margin:0;">error = |(new - old) / new| * 100 &lt;= 1</pre>
+    <p style="font-size:13px; margin-top:5px;">Change the <code>1</code> to your required limit.</p>
+  </div>
+</div>
+
+<!-- ======================== -->
+<h2>3. Decimal Precision</h2>
+
+<table>
+  <tr><th>Format</th><th>Example</th><th>Output</th></tr>
+  <tr><td><code>%f</code></td><td><code>fprintf('%f', pi)</code></td><td><code>3.141593</code> (6 decimals)</td></tr>
+  <tr><td><code>%.2f</code></td><td><code>fprintf('%.2f', pi)</code></td><td><code>3.14</code></td></tr>
+  <tr><td><code>%.4f</code></td><td><code>fprintf('%.4f', pi)</code></td><td><code>3.1416</code></td></tr>
+  <tr><td><code>%d</code></td><td><code>fprintf('%d', 5)</code></td><td><code>5</code> (integers)</td></tr>
+</table>
+
+<div class="tip-box">
+  <strong>&#128161; Exam tip:</strong> Use <code>fprintf('%.4f\n', value)</code> for clean, readable output.
+</div>
+
+<!-- ======================== -->
+<h2>4. Common Mistakes</h2>
+
+<table>
+  <tr><th style="width:40%;">Mistake</th><th>Correct</th></tr>
+  <tr>
+    <td><code>x^2</code> (does matrix math)</td>
+    <td><code>x.^2</code> for power on each number</td>
+  </tr>
+  <tr>
+    <td>Forgetting <code>abs</code> in error</td>
+    <td><code>error = abs((new - old)/new) * 100</code></td>
+  </tr>
+  <tr>
+    <td>Missing <code>;</code> at end (prints everything)</td>
+    <td>Add <code>;</code> to stop printing</td>
+  </tr>
+  <tr>
+    <td>Loop written like C: <code>for(i=1; i<=100; i++)</code></td>
+    <td>Use: <code>for i = 1:100</code></td>
+  </tr>
+  <tr>
+    <td>Not updating <code>c_prev</code> / <code>x_prev</code></td>
+    <td>Update before next iteration</td>
+  </tr>
+  <tr>
+    <td><code>if(fa*fc &lt; 0)</code> missing parens</td>
+    <td><code>if((fa*fc) &lt; 0)</code></td>
+  </tr>
+  <tr>
+    <td><code>=</code> vs <code>==</code> in condition</td>
+    <td><code>if(x == 2)</code> not <code>if(x = 2)</code></td>
+  </tr>
+</table>
+
+<!-- ======================== -->
+<h2>5. How to Run</h2>
+
+<div class="section-grid">
+  <div class="grid-card">
+    <h4>&#9654; Online — RunMat</h4>
+    <p style="font-size:13px;">Go to <strong>runmat.com/sandbox</strong>, paste the code, click <strong>Run</strong>.<br>
+    No sign-up needed. Works in any browser.</p>
+  </div>
+  <div class="grid-card">
+    <h4>&#9654; Input on RunMat</h4>
+    <p style="font-size:13px;">When a file uses <code>input('')</code>, type values in the popup box that appears and press Enter each time. Order matters — enter them in the sequence they appear in the code.</p>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
