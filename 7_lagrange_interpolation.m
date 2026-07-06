@@ -3,6 +3,10 @@ clear;
 
 n = input('Enter number of data points: ');
 
+% Preallocate input arrays
+x = zeros(1, n);
+y = zeros(1, n);
+
 % Input x and y values
 for i = 1:n
     x(i) = input(sprintf('Enter x(%d): ', i));
